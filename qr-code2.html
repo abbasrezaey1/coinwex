@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover" />
+  <title>CoinWex Mining</title>
+
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/font-icons.css" />
+  <link rel="stylesheet" href="css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="shortcut icon" href="images/48.png" />
+  <link rel="apple-touch-icon-precomposed" href="images/48.png" />
+
+  <style>
+    .mining-gif {
+      max-width: 80%;
+      opacity: 0.5;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    #mining-info p, #technical-info p,
+    #mining-info div, #technical-info div {
+      font-size: 15px;
+    }
+    #mining-info span, #technical-info span {
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body class="app-wallet">
+
+  <!-- Header -->
+  <div class="header-style2 fixed-top bg-menuDark">
+    <div class="d-flex justify-content-between align-items-center">
+      <a class="box-account" href="user-info.html">
+        <img src="images/avt2.jpg" alt="img" class="avt" />
+        <div class="info">
+          <p class="text-xsmall text-secondary">Welcome back!</p>
+          <h5 class="mt-4">Laleh Divani</h5>
+        </div>
+      </a>
+      <div class="d-flex align-items-center gap-8">
+        <a href="choose-cryptocurrency.html" class="icon-search"></a>
+        <a href="#notification" class="icon-noti box-noti" data-bs-toggle="modal"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="pt-68 pb-80">
+    <!-- Mining Intro -->
+    <div class="bg-menuDark tf-container">
+      <div class="pt-12 pb-12 mt-4 text-center">
+        <h5><span class="text-primary">Mining Process</span></h5>
+        <img src="miner.gif" alt="Mining GIF" class="mining-gif mt-16 mb-16" />
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="bg-menuDark tf-container">
+      <div class="tf-tab pt-12 mt-4">
+        <div class="tab-slide">
+          <ul class="nav nav-tabs wallet-tabs" role="tablist">
+            <li class="item-slide-effect"></li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#mining" aria-selected="true" role="tab">Mining</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#technical" aria-selected="false" role="tab">Technical</button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content pt-16 pb-16">
+          <!-- Mining Tab -->
+          <div class="tab-pane fade active show" id="mining" role="tabpanel">
+<div class="bg-surface p-16 rounded-16" id="mining-info">
+  <p class="text-button text-center mb-12 fw-bold">Mining CoinWex Block #<span id="blockNumber">835421</span></p>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Block Size:</span>
+    <span><span id="blockSize">1.36</span> MB</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Confirmations:</span>
+    <span id="confirmations">4</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Hash Rate:</span>
+    <span><span id="hashRate">110.13</span> TH/s</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary">
+    <span>Status:</span>
+    <span id="status" class="text-warning">Processing...</span>
+  </div>
+</div>
+
+          </div>
+
+          <!-- Technical Tab -->
+          <div class="tab-pane fade" id="technical" role="tabpanel">
+<div class="bg-surface p-16 rounded-16" id="technical-info">
+  <p class="text-button text-center fw-bold mb-12">Technical Details</p>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Nonce:</span>
+    <span id="nonce">0</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Difficulty:</span>
+    <span id="difficulty">24.56 T</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Miner ID:</span>
+    <span id="minerID">AntMiner-S19</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary mb-4">
+    <span>Pool:</span>
+    <span id="poolName">SlushPool</span>
+  </div>
+
+  <div class="d-flex justify-content-between text-secondary">
+    <span>Transaction Count:</span>
+    <span id="txCount">1,237</span>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="menubar-footer footer-fixed">
+    <ul class="inner-bar">
+      <li><a href="home.html"><i class="icon icon-home2"></i>Home</a></li>
+      <li><a href="exchange-market.html"><i class="icon icon-exchange"></i>Exchange</a></li>
+      <li><a href="earn.html"><i class="icon icon-earn"></i>Earn</a></li>
+      <li class="active"><a href="wallet.html"><i class="icon icon-wallet2"></i>Wallet</a></li>
+    </ul>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/bootstrap.min.js"></script>
+  <script src="js/jquery.min.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    $(document).ready(function () {
+      let confirmations = 0;
+      let nonce = 123456789;
+      let interval = setInterval(function () {
+        confirmations += Math.floor(Math.random() * 2);
+        let size = (1 + Math.random() * 0.5).toFixed(2);
+        let hashRate = (110 + Math.random() * 5).toFixed(2);
+        nonce += Math.floor(Math.random() * 1000);
+
+        $("#blockSize").text(size);
+        $("#confirmations").text(confirmations);
+        $("#hashRate").text(hashRate);
+        $("#nonce").text(nonce);
+
+        if (confirmations >= 6) {
+          $("#status").removeClass("text-warning").addClass("text-success").text("Confirmed");
+          clearInterval(interval);
+        }
+      }, 500);
+
+      setTimeout(function () {
+        location.href = "success.html";
+      }, 8000);
+    });
+  </script>
+</body>
+</html>

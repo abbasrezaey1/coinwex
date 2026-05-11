@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+
+    <!-- font -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="css/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+   
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="images/48.png">
+    <link rel="apple-touch-icon-precomposed" href="images/48.png">
+
+    <title>camera</title>
+</head>
+
+<body>
+
+  
+    <div class="bg-camera">
+        <div class="tf-container">
+            <div class="pt-30 pb-30 position-relative">
+                <div class="line-qr">
+                    <img src="images/line-qr.png" alt="img">
+                </div>
+                <div class="scan-done">
+                    <a href="camera-success.html" class="circle-box xl bg-circle check-icon bg-primary"></a>
+                </div>
+            </div>
+           
+                
+        </div>
+    </div>
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            window.setTimeout(function(){
+                location.href = "camera-success.html";
+            },2000) 
+        });
+    </script>
+    
+
+</body></html>

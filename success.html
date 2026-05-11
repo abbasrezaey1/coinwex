@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, viewport-fit=cover">
+
+    <!-- font -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="css/font-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
+
+   
+    <!-- Favicon and Touch Icons  -->
+    <link rel="shortcut icon" href="images/48.png">
+    <link rel="apple-touch-icon-precomposed" href="images/48.png">
+
+    <title>camera</title>
+</head>
+
+<body>
+
+  
+    <div class="bg-camera">
+        <div class="tf-container">
+            <div class="pt-30 pb-30">
+                <div class="success_box">
+                    <div class="icon-1 ani3">
+                        <span class="circle-box lg bg-circle check-icon bg-primary"></span>
+                    </div>
+                    <div class="icon-2 ani5">
+                        <span class="circle-box md bg-primary"></span>
+                    </div>
+                    <div class="icon-3 ani8">
+                        <span class="circle-box md bg-primary"></span>
+                    </div>
+                    <div class="icon-4 ani2">
+                        <span class="circle-box sm bg-primary"></span>
+                    </div>
+                    <h2 class="text-surface text-center">Successful!</h2>
+                    <p class="text-large text-center mt-8">You mined 31 CoinWex</p>
+                    <a href="home.html" class="tf-btn lg primary mt-40">Done</a>
+                </div>
+            </div>
+           
+                
+        </div>
+    </div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const isSuccess = Math.random() < 0.1; // 10% success chance
+
+        const h2 = document.querySelector(".success_box h2");
+        const p = document.querySelector(".success_box p");
+        const btn = document.querySelector(".success_box a");
+
+        const allPrimaryCircles = document.querySelectorAll('.circle-box.bg-primary');
+        const checkIcon = document.querySelector('.check-icon');
+
+        if (isSuccess) {
+            // ✅ Success
+            const randomAmount = (Math.random() * 0.1).toFixed(11);
+            p.textContent = `You mined ${randomAmount} CoinWex`;
+            h2.textContent = "Received!";
+            btn.textContent = "Done";
+            btn.classList.remove("secondary");
+            btn.classList.add("primary");
+
+            // Keep all primary colors
+            checkIcon.classList.remove("bg-secondary");
+            checkIcon.classList.add("bg-primary");
+            allPrimaryCircles.forEach(el => {
+                el.classList.remove("bg-secondary");
+                el.classList.add("bg-primary");
+            });
+        } else {
+            // ⏳ Processing...
+            h2.textContent = "Processing...";
+            p.textContent = "Still mining CoinWex...";
+            btn.textContent = "Come back later";
+            btn.classList.remove("primary");
+            btn.classList.add("secondary");
+
+            // Change all primary circles to secondary
+            allPrimaryCircles.forEach(el => {
+                el.classList.remove("bg-primary");
+                el.classList.add("bg-secondary");
+            });
+
+            // Change the main check icon to secondary
+            if (checkIcon) {
+                checkIcon.classList.remove("bg-primary");
+                checkIcon.classList.add("bg-secondary");
+            }
+        }
+    });
+</script>
+
+
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+    
+
+</body></html>
